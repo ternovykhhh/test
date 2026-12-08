@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Искры года — тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, немного таинственный, как вечер в книжном клубе
+   IDEA: читательский билет года — вопросы как страницы, итог как личный номер
+   PICTURE: раскрытая книга, из которой летят искры; на итоге — число в искре
+   COLOUR and TYPE: розовый румянец + глубокое вино + искра оранжевого золота; Prata + Manrope
+   LAYOUT: одна спокойная колонка, карточка-вопрос во весь экран телефона */
+:root{color-scheme:light dark;
+--bg:light-dark(#fde8e4,#24060f);--card:light-dark(#fffaf8,#360b19);--ink:light-dark(#3b0a1f,#fbe4e6);
+--soft:light-dark(#7a3c52,#d7a7b4);--line:light-dark(#f2c6c3,#5a1d30);--spark:#ff8a1f;--spark2:#ffc94a;--wine:light-dark(#5c0f2e,#ffb3c3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
+h1,h2{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,50px)}
+h2{font-size:clamp(24px,4.4vw,32px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;font-weight:500;margin-bottom:18px}
+.brand svg{width:22px;height:22px}
+.hero{position:relative;aspect-ratio:16/10;margin:4px 0 22px;border-radius:24px;overflow:hidden;background:var(--wine)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.lead{font-size:17px;color:var(--soft);max-width:60ch;margin:14px 0 26px}
+.btn{appearance:none;border:0;cursor:pointer;font:700 16px/1 Manrope,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;background:var(--wine);color:light-dark(#fff,#2a0714);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
+.ghost{appearance:none;background:none;border:0;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+.ghost[disabled]{opacity:.35;cursor:default}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);margin-bottom:10px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--spark),var(--spark2));border-radius:9px;transition:width .35s}
+.card{background:var(--card);border-radius:24px;padding:clamp(22px,4vw,36px);box-shadow:0 18px 40px -24px rgba(92,15,46,.45)}
+.tag{font-size:14px;color:var(--spark);font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:12px;margin-top:24px}
+.opt{appearance:none;text-align:left;width:100%;cursor:pointer;font:500 16px/1.4 Manrope,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:16px;padding:15px 18px 15px 56px;min-height:58px;position:relative;transition:border-color .15s,background .15s}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--line);color:var(--wine)}
+.opt:hover{border-color:var(--spark)}
+.opt.on{border-color:var(--spark);background:light-dark(#fff1e3,#4a1424)}
+.opt.on::before{background:var(--spark);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.res{text-align:center}
+.num{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:8px auto 18px}
+.num svg{position:absolute;inset:0;width:100%;height:100%}
+.num b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(92px,24vw,128px)/1 Prata,serif;color:#fff;text-shadow:0 4px 18px rgba(92,15,46,.5)}
+.res p{color:var(--soft);max-width:46ch;margin:12px auto}
+.note{font-size:14px;color:var(--soft);margin-top:22px}
+.hide{display:none}
+.field{display:grid;gap:8px;margin:0 0 20px;max-width:420px}
+.field label{font-size:15px;font-weight:700}
+.field input{font:16px Manrope,sans-serif;min-height:52px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.field input:focus-visible{outline:3px solid var(--spark);outline-offset:2px;border-color:var(--spark)}
+.err{color:light-dark(#b3261e,#ff9a8f);font-size:14px;min-height:20px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px}
+.hint{font-size:14px;color:var(--soft);margin-top:10px}
+@media (prefers-reduced-motion:no-preference){.fly{animation:fly 3.6s ease-in infinite}.card{animation:in .35s ease-out}}
+@keyframes fly{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" fill="#ff8a1f"/></svg>Книжные искры</div>
+
+  <section id="start">
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#ff8a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#f4d9cf"/></linearGradient>
+          <path id="sp" d="M0-9L2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2z"/>
+        </defs>
+        <rect width="640" height="400" fill="#5c0f2e"/>
+        <rect width="640" height="400" fill="url(#glow)"/>
+        <ellipse cx="320" cy="352" rx="210" ry="18" fill="#2a0714" opacity=".5"/>
+        <path d="M110 330 Q215 296 320 322 L320 196 Q215 170 110 204Z" fill="#3b0a1f"/>
+        <path d="M530 330 Q425 296 320 322 L320 196 Q425 170 530 204Z" fill="#3b0a1f"/>
+        <path d="M122 318 Q220 284 320 310 L320 186 Q220 160 122 192Z" fill="url(#pg)"/>
+        <path d="M518 318 Q420 284 320 310 L320 186 Q420 160 518 192Z" fill="url(#pg)"/>
+        <path d="M320 186 L320 310" stroke="#d9a99c" stroke-width="2"/>
+        <g stroke="#e3bfb3" stroke-width="3" stroke-linecap="round">
+          <path d="M150 214 Q225 196 296 210"/><path d="M150 236 Q225 218 296 232"/><path d="M150 258 Q225 240 296 254"/><path d="M150 280 Q210 266 260 272"/>
+          <path d="M344 210 Q415 196 490 214"/><path d="M344 232 Q415 218 490 236"/><path d="M344 254 Q415 240 490 258"/><path d="M380 272 Q430 266 490 280"/>
+        </g>
+        <g fill="#ffc94a">
+          <use href="#sp" class="fly" transform="translate(300 170) scale(1.4)"/>
+          <use href="#sp" class="fly" style="animation-delay:.7s" transform="translate(340 160) scale(1)"/>
+          <use href="#sp" class="fly" style="animation-delay:1.4s" transform="translate(270 150) scale(.8)"/>
+          <use href="#sp" class="fly" style="animation-delay:2.1s" transform="translate(372 176) scale(1.2)"/>
+          <use href="#sp" class="fly" style="animation-delay:2.8s" transform="translate(320 140) scale(.7)"/>
+        </g>
+        <g fill="#ff8a1f"><circle cx="250" cy="120" r="3"/><circle cx="410" cy="104" r="4"/><circle cx="360" cy="80" r="2.5"/><circle cx="210" cy="70" r="2"/><circle cx="460" cy="150" r="2.5"/></g>
+      </svg>
+    </div>
+    <h1>Искры года</h1>
+    <p class="lead">15 вопросов о том, каким был твой 2026-й — внутри и на книжной полке. Отвечай честно и не раздумывая слишком долго: правильных ответов нет. В конце ты получишь своё число.</p>
+    <div class="field">
+      <label for="nm">Имя и фамилия</label>
+      <input id="nm" autocomplete="name" placeholder="Например, Анна Смирнова">
+      <div class="err" id="er" aria-live="polite"></div>
+    </div>
+    <button class="btn" id="go">Начать тест</button>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="meta"><span id="cnt"></span><span id="part"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card" id="card"></div>
+    <div class="nav">
+      <button class="ghost" id="back">← Назад</button>
+      <span class="note" style="margin:0">Можно нажимать 1–6</span>
+    </div>
+  </section>
+
+  <section id="result" class="hide res">
+    <div class="card">
+      <div class="tag">Твой итог</div>
+      <h2>Твоё число</h2>
+      <div class="num">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><radialGradient id="rg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ffc94a"/><stop offset="1" stop-color="#ff8a1f"/></radialGradient></defs>
+          <path d="M100 4 L118 72 L190 60 L132 104 L170 170 L100 132 L30 170 L68 104 L10 60 L82 72Z" fill="url(#rg)"/>
+        </svg>
+        <b id="n">1</b>
+      </div>
+      <p>Остался один шаг: отправь результат организаторам. Откроется короткая форма, где всё уже заполнено, — просто нажми в ней «Отправить». Что значит твоё число, узнаешь на встрече.</p>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener">Отправить результат</a>
+      <div class="hint">Если форма не открылась, сделай скриншот этого экрана и пришли в чат клуба.</div>
+      <button class="ghost" id="again">Пройти ещё раз</button>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+// k — скрытый ключ ответа (0–3)
+const Q=[
+ {p:"Год",q:"Каким словом ты бы описала свой 2026-й?",o:[["Узнала — столько нового открылось",2],["Решилась — сделала то, чего боялась",0],["Добилась — поставила цель и дошла",1],["Согрелась — год тёплых людей и спокойствия",3],["Рискнула — и ни о чём не жалею",0],["Выросла — стала увереннее и сильнее",1]]},
+ {p:"Год",q:"Главное событие года для тебя — это скорее…",o:[["Результат, которым я по-настоящему горжусь",1],["Время с близкими, которое хочется сохранить",3],["Смелый шаг: переезд, новая работа, громкое «да»",0],["Новое увлечение, которое изменило взгляд на вещи",2],["Книга, курс или идея, которые перевернули мне голову",2],["Новые друзья, которые появились в моей жизни",3]]},
+ {p:"Книги",q:"Главная книга твоего года…",o:[["Обняла и утешила, как плед",3],["Заставила думать ещё неделю после финала",2],["Держала в напряжении до последней страницы",0],["Про героя, который играет по своим правилам",1],["Про путешествие, после которого хочется собрать чемодан",0],["Открыла для меня новую тему или эпоху",2]]},
+ {p:"Книги",q:"Как ты выбираешь следующую книгу?",o:[["Беру то, за что никогда бы не взялась, — вызов принят",0],["По автору, премии или теме, которая сейчас интересна",2],["Читаю то, о чём все спорят, чтобы иметь своё мнение",1],["Спрашиваю друзей, что им понравилось",3],["Выбираю то, что поможет мне в работе и жизни",1],["Перечитываю любимое или беру что-то по настроению",3]]},
+ {p:"Клуб",q:"На обсуждении в клубе ты чаще всего…",o:[["Приношу интересный факт об авторе или эпохе",2],["Слежу, чтобы все успели высказаться",3],["Убедительно отстаиваю свою позицию",1],["Первой говорю непопулярное мнение",0],["Спорю горячо, даже если остаюсь в меньшинстве",0],["Поддерживаю тех, кто стесняется говорить",3]]},
+ {p:"Год",q:"Что было самым трудным в этом году?",o:[["Не свернуть с курса, когда отвлекали",1],["Не сдаться, когда было по-настоящему страшно",0],["Успевать быть рядом со всеми, кто важен",3],["Принять, что не на всё есть ответы",2],["Выбирать себя, а не чужие ожидания",1],["Разобраться в себе и своих желаниях",2]]},
+ {p:"Книги",q:"Какой финал ты простишь книге с трудом?",o:[["Где страдают те, кто ни в чём не виноват",3],["Нелогичный, с дырами в сюжете",2],["Где герой в решающий момент струсил",0],["Где умный антагонист проиграл по глупости",1],["Слишком безопасный, без единого риска",0],["Где героиня так и не получила того, что заслужила",1]]},
+ {p:"Год",q:"Твой главный урок года:",o:[["«Мои амбиции — это нормально»",1],["«Всегда есть что-то, чего я ещё не знаю»",2],["«Лучше сделать и пожалеть, чем не сделать»",0],["«Самое ценное — люди рядом»",3],["«Сомневаться полезно»",2],["«Доброта — это сила, а не слабость»",3]]},
+ {p:"Книги",q:"Где ты читаешь чаще всего?",o:[["Дома, в кровати, с чаем и пледом",3],["В дороге и в новых местах — где угодно",0],["В тишине, с карандашом и заметками на полях",2],["В красивом месте и обязательно красивое издание",1],["Ночью до трёх утра, потому что невозможно оторваться",0],["В библиотеке или книжном, среди полок",2]]},
+ {p:"Книги",q:"Какого литературного героя ты позвала бы встречать Новый год?",o:[["Эксцентричного сыщика или учёного",2],["Харизматичного антигероя со своей тайной",1],["Доброго друга главного героя, который всегда рядом",3],["Авантюриста — с ним точно будет приключение",0],["Блистательную светскую львицу, которая знает всех",1],["Героиню уютного романа, которая испечёт пирог на всех",3]]},
+ {p:"Год",q:"Чего ты хочешь от 2027-го?",o:[["Новых приключений и смелых решений",0],["Стабильности, гармонии и времени для своих",3],["Роста и ощутимых результатов",1],["Новых знаний, курсов и книг-открытий",2],["Попробовать то, чего ещё никогда не делала",0],["Больше заботы о себе и близких",3]]},
+ {p:"Книги",q:"Как ты ведёшь свой читательский учёт?",o:[["Никак — просто читаю и наслаждаюсь",3],["Ставлю цель на год и слежу за прогрессом",1],["Веду заметки, цитаты и оценки по своей системе",2],["Учёт? Я хватаю новую книгу, не дочитав старую",0],["Красивый трекер и полка, которой можно гордиться",1],["Составляю списки по темам и авторам",2]]},
+ {p:"Год",q:"Какой подарок ты хотела бы найти под ёлкой?",o:[["Сертификат на прыжок с парашютом",0],["Коллекционное издание любимой книги",1],["Подписку на лекции или курс",2],["Тёплый плед, носки и коробку конфет",3],["Билеты в город, где я ещё не была",0],["Что-то статусное, о чём давно мечтала",1]]},
+ {p:"Книги",q:"Что ты делаешь после сложной книги?",o:[["Сразу беру следующую, ещё сложнее",0],["Иду читать разборы и интервью с автором",2],["Обсуждаю её с подругой за чаем",3],["Пишу отзыв, чтобы все узнали моё мнение",1],["Неделю думаю и перечитываю любимые места",2],["Беру что-то лёгкое и доброе, чтобы выдохнуть",3]]},
+ {p:"Итог",q:"Если бы твой год был книгой, это был бы…",o:[["Уютная история о маленьком городке",3],["Интеллектуальный детектив",2],["Драма о восхождении к вершине",1],["Приключенческий роман",0],["Роман о дерзкой героине против всех",0],["Философская притча с открытым финалом",2]]}
+];
+const $=id=>document.getElementById(id);
+let i=0,a=[];
+const show=s=>["start","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==s));
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+  const q=Q[i];
+  $("cnt").textContent=`Вопрос ${i+1} из ${Q.length}`;
+  $("part").textContent=q.p;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("back").disabled=i===0;
+  $("card").innerHTML=`<h2>${esc(q.q)}</h2><div class="opts">${q.o.map((o,j)=>`<button class="opt${a[i]===j?" on":""}" data-j="${j}" data-n="${j+1}">${esc(o[0])}</button>`).join("")}</div>`;
+  $("card").style.animation="none";void $("card").offsetWidth;$("card").style.animation="";
+}
+function pick(j){
+  a[i]=j;
+  [...$("card").querySelectorAll(".opt")].forEach((b,x)=>b.classList.toggle("on",x===j));
+  setTimeout(()=>{ if(i<Q.length-1){i++;render()} else finish() },260);
+}
+function finish(){
+  const s=[0,0,0,0],last=[-1,-1,-1,-1];
+  a.forEach((j,x)=>{const k=Q[x].o[j][1];s[k]++;last[k]=x});
+  const m=Math.max(...s);
+  let k=0,best=-2;
+  s.forEach((v,x)=>{if(v===m&&last[x]>best){best=last[x];k=x}});
+  let hs=7;for(const c of name.toLowerCase()+"|"+a.join("")){hs=(hs*31+c.charCodeAt(0))%100003}
+  const num=k+1+4*(hs%25);
+  $("n").textContent=num;
+  $("send").href=FORM+"&entry.248955963="+encodeURIComponent(name)+"&entry.1409476743="+num;
+  $("prog").style.width="100%";
+  show("result");window.scrollTo(0,0);
+}
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdmBv36nBU-clJFXTl0rn8bg0P9INGySNKbMb6ZAmtY8hSabQ/viewform?usp=pp_url";
+let name="";
+try{$("nm").value=localStorage.getItem("ki-name")||""}catch(e){}
+$("nm").addEventListener("input",()=>{$("er").textContent=""});
+$("nm").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+$("go").onclick=()=>{name=$("nm").value.trim().replace(/\s+/g," ");if(name.length<2){$("er").textContent="Напиши, пожалуйста, имя и фамилию — так мы поймём, чей это результат.";$("nm").focus();return}try{localStorage.setItem("ki-name",name)}catch(e){}i=0;a=[];render();show("quiz")};
+$("again").onclick=()=>{i=0;a=[];render();show("quiz")};
+$("back").onclick=()=>{if(i>0){i--;render()}};
+$("card").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)pick(+b.dataset.j)});
+document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hide"))return;const n=+e.key;if(n>=1&&n<=6)pick(n-1)});
+}
+</script>
+</body>
+</html>
